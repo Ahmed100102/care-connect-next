@@ -1,0 +1,360 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #EEF1F5;
+  --surface: #FFFFFF;
+  --surface2: #F5F7FA;
+  --border: #DDE1E7;
+  --border-strong: #B8BEC8;
+
+  --primary: #0E7C6E;
+  --primary-hover: #0B6659;
+  --primary-muted: #E4F4F2;
+  --primary-fg: #FFFFFF;
+
+  --accent: #CF7B28;
+  --accent-muted: #FEF3E8;
+
+  --sidebar-bg: #12151B;
+  --sidebar-text: #7E8A9A;
+  --sidebar-active-bg: rgba(255,255,255,0.09);
+  --sidebar-active-text: #FFFFFF;
+  --sidebar-hover-bg: rgba(255,255,255,0.04);
+  --sidebar-border: rgba(255,255,255,0.06);
+
+  --text: #0D1117;
+  --text-2: #4B5563;
+  --text-3: #9CA3AF;
+  --text-inv: #FFFFFF;
+
+  --success: #16A34A;
+  --success-muted: #F0FDF4;
+  --warning: #D97706;
+  --warning-muted: #FFFBEB;
+  --danger: #DC2626;
+  --danger-muted: #FEF2F2;
+  --info: #2563EB;
+  --info-muted: #EFF6FF;
+
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 14px;
+  --r-xl: 20px;
+  --r-full: 9999px;
+
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.08);
+  --shadow-lg: 0 12px 40px rgba(0,0,0,0.12);
+  --shadow-xl: 0 24px 64px rgba(0,0,0,0.15);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-sans, 'Inter', system-ui, sans-serif);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100%;
+}
+
+.font-display {
+  font-family: var(--font-display, var(--font-sans, system-ui));
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-3); }
+
+/* Focus ring */
+*:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+input, textarea, select {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.animate-fade-up { animation: fadeUp 0.3s ease both; }
+.animate-fade-in { animation: fadeIn 0.25s ease both; }
+.animate-spin { animation: spin 0.8s linear infinite; }
+.animate-pulse-soft { animation: pulse-soft 2s ease infinite; }
+
+/* Stagger children */
+.stagger > * { animation: fadeUp 0.3s ease both; }
+.stagger > *:nth-child(1) { animation-delay: 0.05s; }
+.stagger > *:nth-child(2) { animation-delay: 0.10s; }
+.stagger > *:nth-child(3) { animation-delay: 0.15s; }
+.stagger > *:nth-child(4) { animation-delay: 0.20s; }
+.stagger > *:nth-child(5) { animation-delay: 0.25s; }
+.stagger > *:nth-child(6) { animation-delay: 0.30s; }
+
+/* ── Responsive App Shell ──────────────────────────────────────────────── */
+
+/* Sidebar — desktop: always visible fixed-width column */
+.app-sidebar {
+  width: 224px;
+  min-width: 224px;
+  flex-shrink: 0;
+}
+
+/* Overlay — only active on mobile when sidebar is open */
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 98;
+  backdrop-filter: blur(2px);
+}
+
+/* Hamburger button — hidden on desktop */
+.hamburger-btn {
+  display: none !important;
+}
+
+/* Responsive grid utilities — these beat inline styles via !important */
+.stat-grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, 1fr) !important;
+  gap: 12px !important;
+}
+
+.content-grid-2 {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 20px !important;
+  align-items: start !important;
+}
+
+/* Admin 3-column stat grid */
+.stat-grid-3 {
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr) !important;
+  gap: 14px !important;
+}
+
+/* Public header nav — hidden on mobile */
+.public-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Public header hamburger — hidden on desktop */
+.public-hamburger {
+  display: none !important;
+}
+
+/* Mobile menu drawer */
+.public-mobile-menu {
+  display: none;
+  position: fixed;
+  top: 64px;
+  left: 0;
+  right: 0;
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 20px 20px;
+  flex-direction: column;
+  gap: 4px;
+  z-index: 99;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.public-mobile-menu.menu-open {
+  display: flex !important;
+}
+
+/* ── Mobile breakpoints ────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  /* Sidebar becomes a fixed-position drawer */
+  .app-sidebar {
+    position: fixed !important;
+    top: 0;
+    left: -248px;
+    height: 100vh;
+    z-index: 100;
+    transition: left 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: none;
+  }
+
+  .app-sidebar.sidebar-open {
+    left: 0 !important;
+    box-shadow: 4px 0 32px rgba(0, 0, 0, 0.35);
+  }
+
+  .sidebar-overlay {
+    display: block;
+  }
+
+  /* Hamburger button — shown on mobile */
+  .hamburger-btn {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Stat grids collapse from 4-col to 2-col */
+  .stat-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  /* Admin 3-col stat grid → 2-col on mobile */
+  .stat-grid-3 {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  /* Content grids collapse from 2-col to 1-col */
+  .content-grid-2 {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Reduce main content padding on mobile */
+  .app-main-content {
+    padding: 16px !important;
+  }
+
+  /* Hide elements marked as desktop-only */
+  .desktop-only {
+    display: none !important;
+  }
+
+  /* Marketplace: filter sidebar becomes collapsible */
+  .marketplace-filter-panel {
+    position: fixed !important;
+    top: 0;
+    left: -320px;
+    height: 100vh;
+    width: 280px !important;
+    z-index: 100;
+    overflow-y: auto;
+    border-radius: 0 !important;
+    transition: left 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    border-right: 1px solid var(--border) !important;
+  }
+
+  .marketplace-filter-panel.filter-open {
+    left: 0 !important;
+    box-shadow: 4px 0 24px rgba(0, 0, 0, 0.15);
+  }
+
+  .marketplace-filter-toggle {
+    display: flex !important;
+  }
+
+  .marketplace-layout {
+    display: block !important;
+  }
+
+  /* Public header: hide desktop nav, show hamburger */
+  .public-nav {
+    display: none !important;
+  }
+
+  .public-hamburger {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  /* Single column stat grids on very small screens */
+  .stat-grid {
+    grid-template-columns: 1fr 1fr !important;
+  }
+
+  /* Hero font sizes */
+  .hero-cta-row {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+
+  .hero-cta-row > * {
+    text-align: center !important;
+    justify-content: center !important;
+  }
+}
+
+/* ── Auth pages (login / register) ────────────────────────────────────────── */
+
+.auth-shell {
+  display: flex;
+  min-height: 100vh;
+  background-color: #F0F2F5;
+}
+
+/* Left decorative panel — hidden on mobile */
+.auth-left {
+  width: 380px;
+  flex-shrink: 0;
+}
+
+/* Right form panel */
+.auth-right {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+}
+
+/* Mobile logo — shown only on mobile above the form */
+.auth-mobile-logo {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+@media (max-width: 640px) {
+  .auth-left {
+    display: none !important;
+  }
+
+  .auth-right {
+    padding: 32px 20px !important;
+    align-items: flex-start !important;
+    padding-top: 48px !important;
+  }
+
+  .auth-mobile-logo {
+    display: flex !important;
+  }
+}
